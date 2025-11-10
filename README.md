@@ -1,6 +1,7 @@
 # OLL Trainer PWA
 
-Progressive Web App for learning and drilling 3×3 OLL (Orientation of the Last Layer) algorithms. The app ships as a Vue 3 + Vite project with Bootstrap 5 styling and an offline-enabled service worker via `vite-plugin-pwa`.
+Progressive Web App for learning and drilling 3×3 OLL (Orientation of the Last Layer) algorithms. The app ships as a Vue 3 + Vite project with Bootstrap 5 styling and an offline-enabled service worker via `vite-plugin-pwa`.  
+Demo: [https://vps.elisnails.hu/oll/](https://vps.elisnails.hu/oll/)
 
 ## Features
 
