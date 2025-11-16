@@ -28,9 +28,9 @@
         <strong>Setup:</strong>
         <span class="font-monospace d-block">{{ algorithm.setup }}</span>
       </p>
-      <div class="mb-3 small">
+      <div :class="['small', editing ? 'mb-3' : 'mb-1']">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <label class="form-label mb-0"><strong>My Alg:</strong></label>
+          <label class="form-label mb-0"><strong>Alg:</strong></label>
           <button
             type="button"
             class="btn btn-link p-0 text-decoration-none edit-hint"
@@ -47,7 +47,7 @@
                     d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm3.354-8.646-.708-.708L7.5 8.793 5.854 7.146l-.708.708L7.5 10.207l3.854-3.853z"
                   />
                 </svg>
-                Save
+                Saved
               </span>
             </template>
             <template v-else>
@@ -64,16 +64,12 @@
             @blur="commitEdit"
             ref="textareaRef"
           ></textarea>
-          <div v-else class="my-alg-display font-monospace text-muted">
-            <span v-if="localAlg">{{ localAlg }}</span>
+          <div v-else class="my-alg-display font-monospace">
+            <span v-if="localAlg" class="fw-bold">{{ localAlg }}</span>
             <span v-else class="placeholder">Click to add your version</span>
           </div>
         </div>
       </div>
-      <p class="mb-2 small">
-        <strong>Standard Alg:</strong>
-        <span class="font-monospace d-block">{{ algorithm.standardAlg }}</span>
-      </p>
       <div class="mt-auto" v-if="showToggle">
         <button
           class="btn w-100 d-flex align-items-center justify-content-center gap-2"
@@ -100,7 +96,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick, onBeforeUnmount } from 'vue';
+import { ref, watch, nextTick, onBeforeUnmount, computed } from 'vue';
 
 const props = defineProps({
   algorithm: {
@@ -128,6 +124,8 @@ const editing = ref(false);
 const textareaRef = ref(null);
 const showSavedIndicator = ref(false);
 let savedTimer = null;
+
+const standardAlg = computed(() => props.algorithm.standardAlg || '');
 
 watch(
   () => props.myAlg,

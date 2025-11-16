@@ -5,12 +5,14 @@ Demo: [https://vps.elisnails.hu/oll/](https://vps.elisnails.hu/oll/)
 
 ## Features
 
-- Filterable list of all OLL cases (by case type or learned state).
-- Case cards show SVG diagrams, setup moves, standard algs, and a custom “My Alg” field stored in `localStorage`.
+- Filterable list of all OLL cases (by case type or learned state). Offcanvas filter panel accessible via a floating button (bottom-left) when filters are off-screen.
+- Sort toggle: “Default” or “Short algs” (shortest standard algorithms first). Filter and sort choices persist in `localStorage`.
+- Case cards show SVG diagrams, setup moves, and a single editable “Alg” value (defaults to the standard). Your edits are saved in `localStorage`.
 - One-click “Mark as learned” tracking; data persists between sessions.
 - Training mode surfaces random learned cases only, supports quick re-rolls, and exits with `Esc` on desktop.
 - Responsive design tuned for mobile, tablet, and desktop; optional hover-only dimming effects for large screens.
 - Installable PWA with offline caching for algorithms and SVG assets.
+- “Reset Progress” clears learned items; “Reset algs” (with badge count) restores all edited algs to defaults after confirmation.
 
 ## Getting Started
 
@@ -35,7 +37,7 @@ The build output lives in `oll-pwa/dist/`. Copy that directory to your hosting p
 ## Project Structure
 
 - `src/App.vue` – main layout, filters, and training-mode orchestration.
-- `src/components/AlgorithmCard.vue` – algorithm card with learned toggle and editable “My Alg” field.
+- `src/components/AlgorithmCard.vue` – algorithm card with learned toggle and a unified editable “Alg” field.
 - `src/components/TrainingPanel.vue` – focused training presentation.
 - `src/composables/useLearned.js` – shared `localStorage` helpers for learned IDs and custom algorithms.
 - `src/data/algorithms.js` – fetches `algorithms.json`, derives image URLs, and provides external detail links.
@@ -43,6 +45,13 @@ The build output lives in `oll-pwa/dist/`. Copy that directory to your hosting p
 - `public/svg/` – SVG assets for each OLL case (Oll-1.svg … Oll-57.svg).
 - `src/assets/main.css` – global styling overrides and responsive tweaks.
 - `vite.config.js` – Vite + PWA configuration, including `base: '/oll/'` for subdirectory hosting.
+
+## UI Notes
+
+- Filters and sorting are duplicated in the offcanvas panel for mobile/scrolling; open it via the floating filter button at the bottom-left.
+- The Standard Algorithm is emphasized in training; in cards, the editable “Alg” text is bold when displayed.
+- Filter (type vs learned) is mutually exclusive by design; sort and filter selections are restored on reload.
+- “Reset algs” shows a badge with the number of cases that have edited algs.
 
 ## Deployment Notes
 

@@ -63,6 +63,11 @@ export function useLearned() {
     persist();
   };
 
+  const resetMyAlgs = () => {
+    myAlgs.value = {};
+    persist();
+  };
+
   const toggleLearned = (id) => {
     const updated = new Set(learnedIds.value);
     if (updated.has(id)) {
@@ -87,6 +92,7 @@ export function useLearned() {
     isLearned,
     getMyAlg,
     setMyAlg,
+    resetMyAlgs,
   };
 }
 

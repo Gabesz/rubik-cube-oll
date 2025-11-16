@@ -50,6 +50,32 @@
   outline-offset: 3px;
 }
 
+.filter-fab {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 1.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 0.75rem 1.5rem rgba(108, 117, 125, 0.25);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  z-index: 1100;
+}
+
+.filter-fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(108, 117, 125, 0.35);
+}
+
+.filter-fab:focus-visible {
+  outline: 3px solid rgba(108, 117, 125, 0.4);
+  outline-offset: 3px;
+}
+
 .badge-filter-item.list-filter {
   border-color: rgba(25, 135, 84, 0.2);
   background-color: rgba(25, 135, 84, 0.08);
@@ -93,7 +119,7 @@ body {
 }
 
 .app-container {
-  padding: 2rem 1rem 3rem;
+  padding: 0 1rem 3rem;
 }
 
 .fixed-action-bar {
@@ -256,5 +282,13 @@ body {
 
 .case-type-badge {
   font-size: 0.75rem;
+}
+
+/* Mobile: remove bottom spacing on header description */
+@media (max-width: 575.98px) {
+  .fixed-action-bar p.text-muted {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
 }
 

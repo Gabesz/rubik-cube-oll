@@ -15,13 +15,12 @@
             <p class="text-muted mb-1">Setup</p>
             <p class="font-monospace h5">{{ algorithm.setup }}</p>
           </div>
-          <div class="mb-4">
-            <p class="text-muted mb-1">My Alg</p>
+          <div class="mb-4" v-if="showMyAlg">
             <p class="font-monospace display-standard" v-html="formattedMyAlg"></p>
           </div>
-          <div>
+          <div v-if="showStandard">
             <p class="text-muted mb-1">Standard Algorithm</p>
-        <p class="font-monospace display-standard" v-html="formattedStandard"></p>
+            <p class="font-monospace display-standard fw-bold" v-html="formattedStandard"></p>
           </div>
         </div>
       </div>
@@ -63,10 +62,24 @@ const formattedStandard = computed(() => {
 });
 
 const formattedMyAlg = computed(() => {
-  const text = props.myAlg || algorithm.value?.standardAlg || '';
+  const text = props.myAlg || '';
   return text
     .replace(/\)/g, ')<wbr>')
     .replace(/\s+/g, '&nbsp;');
+});
+
+const hasMyAlg = computed(() => {
+  return (props.myAlg || '').trim().length > 0;
+});
+
+const showMyAlg = computed(() => {
+  const standard = (algorithm.value?.standardAlg || '').trim();
+  const mine = (props.myAlg || '').trim();
+  return mine.length > 0 && mine !== standard;
+});
+
+const showStandard = computed(() => {
+  return !hasMyAlg.value;
 });
 </script>
 
